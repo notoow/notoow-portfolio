@@ -1,3 +1,4 @@
+import { DevProjects } from './DevPage';
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import AdaptiveThumbnail from '../components/AdaptiveThumbnail';
@@ -83,7 +84,7 @@ const SKILLS_DATA = [
         title: '개발',
         en: 'DEVELOPMENT',
         num: '04',
-        desc: '웹 애플리케이션, 자동화 도구, AI 통합 서비스. 아이디어를 실제 프로덕트로 구현.',
+        desc: '영상 편집과 색보정, 자료 추출 등 제작 현장에서 반복하는 작업을 줄이는 도구를 만듭니다..',
         detail: 'React · Python · 자동화',
         color: 'var(--tone-mint)',
         reelUrl: '#dev',
@@ -103,56 +104,6 @@ const WORKS = [
     toWork(EDIT_VIDEOS[2], 'EDIT', EDIT_SECTION_LABELS[EDIT_VIDEOS[2]?.section] || '포스트 프로덕션'),
     toWork(THREE_D_VIDEOS[2], '3D', '3D 비주얼'),
 ].filter(Boolean);
-
-const DEV_PROJECTS = [
-    {
-        title: 'Paper Prism',
-        desc: 'Premiere Pro .prproj에서 자막을 자동 추출. 그래픽 자막, 캡션, 중첩 시퀀스 파싱.',
-        tech: ['React', 'TypeScript', 'Hugging Face'],
-        status: 'Live', accent: 'var(--tone-mint)',
-        url: 'https://huggingface.co/spaces/notoow/paper-image-extractor',
-    },
-    {
-        title: 'Nurschedule',
-        desc: '간호 스케줄을 빠르게 구성하고 관리할 수 있는 일정 관리 웹앱.',
-        tech: ['Scheduling', 'Web App', 'Vercel'],
-        status: 'Live', accent: 'var(--tone-cool)',
-        url: 'https://nurschedule.vercel.app/',
-    },
-    {
-        title: 'Notoow Portfolio',
-        desc: '지금 이 사이트. Vite + React, Three.js 3D 씬, Framer Motion 시네마틱 애니메이션.',
-        tech: ['React', 'Three.js', 'Framer Motion'],
-        status: 'Live', accent: 'var(--accent)',
-        url: 'https://notoow.github.io/notoow-portfolio/',
-    },
-    {
-        title: 'AutoCAD PDF/DWF Exporter',
-        desc: '모델 공간 시트 경계를 감지해 용지 크기를 맞추고 시트별 PDF/DWF를 일괄 출력하는 AutoLISP 도구.',
-        tech: ['AutoLISP', 'AutoCAD', 'Export'],
-        status: 'Live', accent: 'var(--tone-vivid)',
-        url: 'https://notoow.github.io/autocad-dwf-exporter/',
-    },
-    {
-        title: 'DRM Defense PoC',
-        desc: 'Widevine L3 취약점 탐지 · 시각화. EME API 후킹, 키 추출 시뮬레이션.',
-        tech: ['JavaScript', 'EME API', 'Extension'],
-        status: 'Prototype', accent: 'var(--tone-vivid)',
-    },
-    {
-        title: '업무 자동화',
-        desc: '영상 파일 분류, 렌더 큐 관리, 클라이언트 전달 파이프라인 자동화.',
-        tech: ['Python', 'FFmpeg', 'Automation'],
-        status: 'Internal', accent: 'var(--tone-warm)',
-    },
-    {
-        title: 'Soundeffect Lab',
-        desc: '효과음 자산을 정리하고 탐색할 수 있는 실험형 오디오 웹 툴.',
-        tech: ['Web', 'Audio', 'Lab'],
-        status: 'Live', accent: 'var(--tone-mint)',
-        url: 'https://notoow.github.io/soundeffect-lab/',
-    },
-];
 
 const TOOLS = [
     'Premiere Pro', 'After Effects', 'DaVinci Resolve',
@@ -995,130 +946,11 @@ function GalleryCard({ work, index, onPlay }) {
    DEV SHOWCASE — 3D tilt cards
    ═══════════════════════════════════════════════════ */
 function DevShowcase() {
-    const { isMobile } = useResponsive();
     return (
-        <section id="dev" style={{ padding: isMobile ? '4rem 1rem' : '8rem 3rem', borderTop: '1px solid var(--border)', position: 'relative' }}>
-            <div style={{ position: 'absolute', top: '20%', left: '60%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(93,184,168,0.04), transparent 60%)', filter: 'blur(80px)', pointerEvents: 'none' }} />
-            <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-                <div style={{ marginBottom: isMobile ? '2rem' : '4rem' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: 'var(--text-muted)', letterSpacing: '0.15em', display: 'block', marginBottom: '1rem' }}>DEVELOPMENT</span>
-                    <h2 style={{ fontFamily: 'var(--font-kr)', fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
-                        영상만 만드는 사람이<br /><span style={{ color: 'var(--tone-mint)' }}>아닙니다.</span>
-                    </h2>
-                    <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.8, maxWidth: '500px', marginTop: '1rem' }}>
-                        반복되는 비효율을 코드로 해결합니다.
-                        자막 추출 자동화, 렌더 파이프라인, 웹 애플리케이션 — 직접 설계하고 직접 구현합니다.
-                    </p>
-                </div>
-
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(320px, 1fr))',
-                    gap: '1.25rem',
-                    alignItems: 'stretch',
-                }}>
-                    {DEV_PROJECTS.map((p, i) => (
-                        <DevCard key={p.title} project={p} index={i} />
-                    ))}
-                </div>
-            </div>
+        <section id="dev" style={{ padding: '5rem 5%', borderTop: '1px solid var(--border)' }}>
+            <h2 style={{ maxWidth: 1140, margin: '0 auto 2rem', fontSize: '3rem' }}>개발</h2>
+            <DevProjects />
         </section>
-    );
-}
-
-function DevCard({ project: p, index: i }) {
-    const cardRef = useRef(null);
-    const isClickable = Boolean(p.url);
-
-    const handleMouseMove = (e) => {
-        if (!cardRef.current) return;
-        const rect = cardRef.current.getBoundingClientRect();
-        const cx = (e.clientX - rect.left) / rect.width - 0.5;
-        const cy = (e.clientY - rect.top) / rect.height - 0.5;
-        cardRef.current.style.transform = `perspective(600px) rotateY(${cx * 6}deg) rotateX(${-cy * 6}deg) translateY(-6px)`;
-    };
-
-    const handleMouseLeave = () => {
-        if (cardRef.current) cardRef.current.style.transform = 'perspective(600px) rotateY(0) rotateX(0) translateY(0)';
-    };
-
-    const openProject = () => {
-        if (!p.url) return;
-        window.open(p.url, '_blank', 'noopener,noreferrer');
-    };
-
-    return (
-        <motion.div
-            ref={cardRef}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={(event) => {
-                handleMouseLeave();
-                event.currentTarget.style.borderColor = 'var(--border)';
-            }}
-            onClick={openProject}
-            onKeyDown={(event) => {
-                if (!isClickable) return;
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    openProject();
-                }
-            }}
-            role={isClickable ? 'button' : undefined}
-            tabIndex={isClickable ? 0 : -1}
-            aria-label={isClickable ? `${p.title} 열기` : undefined}
-            style={{
-                padding: '2rem', borderRadius: '12px',
-                border: '1px solid var(--border)', background: 'var(--bg-card)',
-                position: 'relative', overflow: 'hidden',
-                minHeight: '270px',
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                transition: 'transform 0.15s ease-out, border-color 0.3s',
-                transformStyle: 'preserve-3d',
-                cursor: isClickable ? 'pointer' : 'default',
-                outline: 'none',
-            }}
-            onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-hover)'}
-        >
-            <div style={{ position: 'absolute', top: '-20px', right: '-20px', width: '100px', height: '100px', background: `radial-gradient(circle, ${p.accent}10, transparent 65%)`, filter: 'blur(20px)', pointerEvents: 'none' }} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.8rem', position: 'relative' }}>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{p.title}</h4>
-                <span style={{
-                    flexShrink: 0,
-                    padding: '0.2rem 0.6rem', borderRadius: '100px', fontSize: '0.58rem', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em',
-                    background: p.status === 'Live' ? 'rgba(93,184,168,0.1)' : 'var(--glass)',
-                    color: p.status === 'Live' ? 'var(--tone-mint)' : 'var(--text-muted)',
-                    border: `1px solid ${p.status === 'Live' ? 'rgba(93,184,168,0.2)' : 'var(--border)'}`,
-                }}>{p.status}</span>
-            </div>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '1rem', position: 'relative' }}>{p.desc}</p>
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', position: 'relative', marginTop: 'auto' }}>
-                {p.tech.map(t => (
-                    <span key={t} style={{
-                        padding: '0.2rem 0.5rem', borderRadius: '4px',
-                        background: 'var(--glass)', border: '1px solid var(--border)',
-                        fontSize: '0.65rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)',
-                    }}>{t}</span>
-                ))}
-            </div>
-            {isClickable && (
-                <span style={{
-                    marginTop: '0.9rem',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.62rem',
-                    color: 'var(--text-muted)',
-                    letterSpacing: '0.08em',
-                    position: 'relative',
-                }}>
-                    OPEN ↗
-                </span>
-            )}
-        </motion.div>
     );
 }
 

@@ -1,0 +1,128 @@
+[
+  {
+    "group": "영상 편집과 파일 관리",
+    "title": "Vietls",
+    "type": "Premiere Pro · 웹·앱 플러그인",
+    "desc": "트랙 투 모션, 오디오 동기화, 클립 번역, 렌더링 완료 알림을 지원하는 웹·앱 플러그인입니다.",
+    "url": "https://vietls.com",
+    "status": "Web · App",
+    "accent": "#c6edff"
+  },
+  {
+    "group": "영상 편집과 파일 관리",
+    "title": "Download Location Changer",
+    "type": "Chrome 확장 프로그램 · Windows",
+    "desc": "Chrome에서 저장할 폴더를 선택하면 Windows 앱이 다운로드한 파일을 옮깁니다.",
+    "url": "https://notoow.com/ko/download-location-changer/",
+    "storeUrl": "https://chromewebstore.google.com/detail/download-location-changer/bbnlamcahicbemafbpjfnppmhoomlhjk",
+    "status": "Chrome Web Store",
+    "accent": "#c7e2ff"
+  },
+  {
+    "group": "영상 편집과 파일 관리",
+    "title": "Lumetri Color Parser",
+    "type": "색보정 · 실험작",
+    "desc": "LUT의 색감에 가까운 Premiere Pro Lumetri 기본 보정값을 추정합니다.",
+    "url": "https://notoow.github.io/lumetri-color-parser/",
+    "status": "Prototype",
+    "accent": "#ffdbed"
+  },
+  {
+    "group": "이미지 제작과 발표 자료",
+    "title": "댓글 이미지 생성기",
+    "type": "그래픽 · PNG",
+    "desc": "15가지 플랫폼 스타일로 댓글을 꾸미고 배경이 투명한 PNG로 저장합니다.",
+    "url": "https://notoow.github.io/comment-image-generator/",
+    "status": "Web",
+    "accent": "#ffe3bc"
+  },
+  {
+    "group": "이미지 제작과 발표 자료",
+    "title": "Medical Image Presenter",
+    "type": "발표 자동화 · 의료 이미지",
+    "desc": "진료 전후 사진을 정렬해 슬라이드에 한 장씩 또는 두세 장씩 자동 배치합니다.",
+    "url": "https://notoow.github.io/medical-image-presenter/",
+    "status": "Web",
+    "accent": "#e2deff"
+  },
+  {
+    "group": "이미지 제작과 발표 자료",
+    "title": "Paper Prism",
+    "type": "PDF · 이미지",
+    "desc": "논문 등 PDF 문서에서 그림과 이미지를 추출합니다.",
+    "url": "https://notoow.github.io/paper-image-extractor/",
+    "status": "Web",
+    "accent": "#ccf7e4"
+  },
+  {
+    "group": "광고 운영과 데이터 시각화",
+    "title": "네이버 검색광고(SA) 운영 리포트",
+    "type": "내부용 · 네이버 검색광고 API",
+    "desc": "네이버 검색광고 API로 광고 데이터를 바로 반영하고 집행한 광고비를 집계합니다.",
+    "status": "Internal",
+    "accent": "#baf4d4"
+  },
+  {
+    "group": "광고 운영과 데이터 시각화",
+    "title": "Local Guides Leaderboard",
+    "type": "Google Maps · 데이터 시각화",
+    "desc": "Google 지도 지역 가이드의 순위와 활동 통계를 한눈에 보여줍니다.",
+    "url": "https://notoow.github.io/google-maps-local-guides-leaderboards/",
+    "status": "Web",
+    "accent": "#cfe6ff"
+  },
+  {
+    "group": "금융과 소비 데이터",
+    "title": "BANDWATCH",
+    "type": "금융 · 증권 데이터",
+    "desc": "미국 대형주와 ETF, VIX가 볼린저밴드 상단과 하단을 벗어나는 시점을 추적합니다.",
+    "url": "https://notoow.github.io/bollinger-Band-Tracker/",
+    "status": "Web",
+    "accent": "#cae5ff"
+  },
+  {
+    "group": "금융과 소비 데이터",
+    "title": "서브링크",
+    "type": "경제 · 구독료 비교",
+    "desc": "OTT와 AI 등 구독 서비스의 국가별 요금을 원화로 환산해 비교합니다.",
+    "url": "https://notoow.github.io/global-price-map/",
+    "status": "Web",
+    "accent": "#d1f5e8"
+  },
+  {
+    "group": "세무·회계와 개발 업무를 위한 AI 스킬",
+    "title": "종합소득세 경정청구 검토 스킬",
+    "type": "세무·회계 · SKILL.md",
+    "desc": "기존 신고서 분석부터 필요경비 분류, 공제 내역 확인과 증빙 정리까지 단계별로 안내합니다.",
+    "url": "https://github.com/notoow/korean-tax-correction-claim",
+    "status": "SKILL.md",
+    "accent": "#d9ebff"
+  },
+  {
+    "group": "세무·회계와 개발 업무를 위한 AI 스킬",
+    "title": "Disposable Email Domain Blocklist",
+    "type": "Codex · Claude · Agent Skills",
+    "desc": "회원가입 시 일회용 이메일을 차단하는 도메인 목록과 Codex·Claude용 스킬을 제공합니다.",
+    "url": "https://notoow.github.io/disposable-email-domain-blocklist/",
+    "status": "Agent Skills",
+    "accent": "#cbf1fa"
+  },
+  {
+    "group": "파일 처리와 도면 출력 자동화",
+    "title": "Notoow Utility Kit",
+    "type": "파일 변환 · 웹 도구",
+    "desc": "이미지와 MP3 변환, PDF 묶기, QR 코드 생성 등 자주 쓰는 도구를 한곳에 모았습니다.",
+    "url": "https://notoow.github.io/notoow-utility-kit/",
+    "status": "Web",
+    "accent": "#ffe5bd"
+  },
+  {
+    "group": "파일 처리와 도면 출력 자동화",
+    "title": "AutoCAD Batch Exporter",
+    "type": "AutoLISP · AutoCAD",
+    "desc": "도면의 시트 경계를 감지해 시트별로 DXF, PDF, DWF 파일을 출력합니다.",
+    "url": "https://notoow.github.io/autocad-dwf-exporter/",
+    "status": "Web",
+    "accent": "#ffdaba"
+  }
+]

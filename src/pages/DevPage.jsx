@@ -1,3 +1,5 @@
+import './DevProjects.css';
+import webProjects from '../data/devProjects.json';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useResponsive } from '../hooks/useResponsive';
@@ -24,13 +26,13 @@ const CATEGORY = {
     id: 'dev',
     title: '개발',
     en: 'DEVELOPMENT',
-    desc: '웹 애플리케이션, 자동화 도구, AI 통합 서비스. 아이디어를 실제 프로덕트로 구현',
-    color: '#5DB8A8', // mint tone
+    desc: '영상 제작 도구부터 미국 증시 추적과 구독료 비교 서비스, AI 에이전트용 스킬까지 직접 만듭니다.',
+    color: '#E45E3E',
 };
 
 const PROJECTS = [
     {
-        title: '클로드코드로 생산성 10배 올리기',
+        title: 'Claude Code로 영상 제작과 개발 자동화',
         type: '전자책/ Dev Workflow',
         desc: 'Claude Code를 활용해 영상 제작과 개발 워크플로우를 자동화하고, 실제 작업 생산성을 끌어올린 과정을 정리한 콘텐츠.',
         media: `https://i.ytimg.com/vi/${CLAUDE_CODE_VIDEO_ID}/hqdefault.jpg`,
@@ -42,7 +44,7 @@ const PROJECTS = [
         textColor: '#f6fffd'
     },
     {
-        title: '우주 대스타 (Cosmic Superstar)',
+        title: '우주 대스타 / Kinect 기반 XR 체험',
         type: 'Unity / Kinect v2',
         desc: '고양 스타필드 매직플로우 체험존. Kinect v2의 깊이와 가속도 데이터를 정밀 제어하여 사용자를 실시간 미러링하는 인터랙티브 XR 서비스.',
         media: WOOJU_DAESTAR_THUMBNAIL,
@@ -50,62 +52,6 @@ const PROJECTS = [
         videoId: WOOJU_DAESTAR_VIDEO_ID,
         color: 'linear-gradient(135deg, #1d2438 0%, #2f3a5d 100%)',
         textColor: '#fff'
-    },
-    {
-        title: 'Paper Prism',
-        type: 'AI Tool',
-        desc: 'AI 기반 논문 이미지 추출 도구. Hugging Face Spaces 배포.',
-        url: 'https://huggingface.co/spaces/notoow/paper-image-extractor',
-        color: 'linear-gradient(135deg, #FF9A9E 0%, #FECFEF 99%, #FECFEF 100%)',
-        textColor: '#333'
-    },
-    {
-        title: 'Vietls',
-        type: 'Web Service',
-        desc: '영상 편집 효율화 툴. 자막 및 프리미어 프로 워크플로우 최적화.',
-        url: 'https://vietls.com',
-        color: 'linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%)',
-        textColor: '#004d40'
-    },
-    {
-        title: 'Hanjul',
-        type: 'Python Service',
-        desc: '파이썬 기반 텍스트/데이터 처리 서비스.',
-        url: 'https://hanjul.pythonanywhere.com/',
-        color: 'linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%)',
-        textColor: '#37474f'
-    },
-    {
-        title: 'Local Guides Leaderboard',
-        type: 'Dashboard',
-        desc: 'Google Maps Local Guides 랭킹 및 통계 대시보드.',
-        url: 'https://notoow.github.io/google-maps-local-guides-leaderboards/index.html',
-        color: 'linear-gradient(to right, #43e97b 0%, #38f9d7 100%)',
-        textColor: '#004d40'
-    },
-    {
-        title: 'Nurschedule',
-        type: 'Web / Schedule Tool',
-        desc: '간호 스케줄을 빠르게 구성하고 관리할 수 있는 일정 관리 웹앱.',
-        url: 'https://nurschedule.vercel.app/',
-        color: 'linear-gradient(135deg, #c3ecff 0%, #e8f5ff 100%)',
-        textColor: '#1f4052'
-    },
-    {
-        title: 'AutoCAD PDF/DWF Exporter',
-        type: 'Web / AutoCAD Utility',
-        desc: '모델 공간 시트 경계를 감지해 용지 크기를 맞추고 시트별 PDF/DWF를 일괄 출력하는 AutoLISP 도구.',
-        url: 'https://notoow.github.io/autocad-dwf-exporter/',
-        color: 'linear-gradient(135deg, #ffe0b2 0%, #ffd180 100%)',
-        textColor: '#5d3a00'
-    },
-    {
-        title: 'Soundeffect Lab',
-        type: 'Web / Audio Utility',
-        desc: '효과음 자산을 정리하고 탐색할 수 있는 실험형 오디오 웹 툴.',
-        url: 'https://notoow.github.io/soundeffect-lab/',
-        color: 'linear-gradient(135deg, #e4d6ff 0%, #c5b3ff 100%)',
-        textColor: '#382268'
     },
 ];
 
@@ -750,119 +696,6 @@ function MediaLightbox({ item, onClose }) {
     );
 }
 
-function ProjectCard({ item, index }) {
-    const { isMobile } = useResponsive();
-    const [hover, setHover] = useState(false);
-
-    return (
-        <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.6 }}
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-            onClick={item.onClick}
-            style={{
-                display: 'block',
-                textDecoration: 'none',
-                position: 'relative',
-                borderRadius: '16px',
-                overflow: 'hidden',
-                width: '100%',
-                aspectRatio: '16/10',
-                background: item.color || '#222',
-                boxShadow: hover ? '0 20px 50px rgba(0,0,0,0.4)' : '0 10px 30px rgba(0,0,0,0.2)',
-                transform: hover ? 'translateY(-5px)' : 'translateY(0)',
-                transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s',
-                cursor: 'pointer',
-                border: 'none',
-                padding: 0,
-                textAlign: 'left',
-            }}
-        >
-            {item.media && (
-                <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundImage: `url(${item.media})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    filter: hover ? 'brightness(0.85)' : 'brightness(0.7)',
-                    transform: hover ? 'scale(1.03)' : 'scale(1)',
-                    transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s',
-                }} />
-            )}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: item.media ? 'linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.24))' : 'transparent',
-            }} />
-            <div style={{
-                padding: isMobile ? '1.25rem' : '2rem',
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                color: item.textColor || '#fff',
-                position: 'relative',
-                zIndex: 2,
-            }}>
-                <div>
-                    <span style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.7rem',
-                        letterSpacing: '0.1em',
-                        opacity: 0.7,
-                        textTransform: 'uppercase',
-                        border: `1px solid ${item.textColor || '#fff'}`,
-                        padding: '0.2rem 0.5rem',
-                        borderRadius: '4px',
-                    }}>{item.type}</span>
-                    <h3 style={{
-                        marginTop: '1rem',
-                        fontFamily: 'var(--font-en)',
-                        fontSize: '1.8rem',
-                        fontWeight: 800,
-                        lineHeight: 1.1,
-                    }}>{item.title}</h3>
-                </div>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem' }}>
-                    <p style={{
-                        fontSize: '0.9rem',
-                        opacity: 0.8,
-                        maxWidth: isMobile ? 'calc(100% - 54px)' : '80%',
-                        lineHeight: 1.5,
-                        fontFamily: 'var(--font-kr)',
-                    }}>{item.desc}</p>
-
-                    <div style={{
-                        width: '40px', height: '40px',
-                        background: 'rgba(255,255,255,0.3)',
-                        borderRadius: '50%',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        backdropFilter: 'blur(5px)',
-                    }}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            {/* Grain overlay */}
-            <div style={{
-                position: 'absolute', inset: 0,
-                backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\' opacity=\'0.1\'/%3E%3C/svg%3E")',
-                opacity: 0.4, pointerEvents: 'none', mixBlendMode: 'overlay',
-            }} />
-        </motion.button>
-    );
-}
-
 function ManifestoSection() {
     const [openIndex, setOpenIndex] = useState(null);
 
@@ -935,20 +768,70 @@ function ManifestoSection() {
     );
 }
 
+const sections = [
+    { title: '영상 제작과 이미지 도구', groups: ['영상 편집과 파일 관리', '이미지 제작과 발표 자료'] },
+    { title: '데이터 분석과 업무 자동화', groups: ['광고 운영과 데이터 시각화', '금융과 소비 데이터', '세무·회계와 개발 업무를 위한 AI 스킬', '파일 처리와 도면 출력 자동화'] },
+];
+
+function ToolEntry({ project }) {
+    const { title, url, storeUrl, desc } = project;
+    return (
+        <article>
+            <h5>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a> : <>{title} <small>내부용</small></>}</h5>
+            <p>{desc}</p>
+            {storeUrl && <div className="dev-links">
+                <a href={url} target="_blank" rel="noopener noreferrer">공식 소개 ↗</a>
+                <a href={storeUrl} target="_blank" rel="noopener noreferrer">Chrome 웹 스토어 ↗</a>
+            </div>}
+        </article>
+    );
+}
+
+export function DevProjects() {
+    const [lightboxItem, setLightboxItem] = useState(null);
+    return (
+        <div className="dev-work">
+            {sections.map(({ title, groups }, index) => (
+                <section className="dev-part" key={title}>
+                    <h3><span>0{index + 1}</span>{title}</h3>
+                    {index === 0 && <>
+                        <h4>XR 체험과 제작 워크플로우</h4>
+                        <div className="dev-grid">
+                            {[...PROJECTS].reverse().map(item => (
+                                <button key={item.videoId} onClick={() => setLightboxItem(item)} type="button">
+                                    <img src={item.media} loading="lazy" alt="" />
+                                    <strong>{item.title}</strong>
+                                    <small>{item.slides ? '영상 및 발표 자료 보기' : '영상 보기'} ▷</small>
+                                </button>
+                            ))}
+                        </div>
+                    </>}
+                    <div className="dev-grid">
+                        {groups.map(group => (
+                            <div key={group}>
+                                <h4>{group}</h4>
+                                {webProjects.filter(item => item.group === group).map(item =>
+                                    <ToolEntry key={item.title} project={item} />
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            ))}
+            <AnimatePresence>
+                {lightboxItem && (
+                    <MediaLightbox
+                        item={lightboxItem}
+                        onClose={() => setLightboxItem(null)}
+                    />
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
+
 export default function DevPage() {
     const { isMobile } = useResponsive();
-    const [lightboxItem, setLightboxItem] = useState(null);
-    const projects = PROJECTS.map((item) => ({
-        ...item,
-        onClick: item.popupType
-            ? () => setLightboxItem(item)
-            : () => {
-                if (item.url) {
-                    window.open(item.url, '_blank', 'noopener,noreferrer');
-                }
-            },
-    }));
-
     return (
         <div style={{
             background: 'var(--bg-void)', color: 'var(--text-primary)',
@@ -1031,18 +914,9 @@ export default function DevPage() {
                 </motion.div>
             </section>
 
-            {/* ─── PROJECT GRID ─── */}
-            <section style={{ padding: isMobile ? '0 1rem' : '0 3rem', maxWidth: '1400px', margin: '0 auto' }}>
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(350px, 1fr))',
-                    gap: '2rem',
-                }}>
-                    {projects.map((p, i) => (
-                        <ProjectCard key={i} item={p} index={i} />
-                    ))}
-                </div>
-            </section>
+            <div style={{ padding: isMobile ? '0 1rem' : '0 3rem' }}>
+                <DevProjects />
+            </div>
 
             {/* ─── MANIFESTO SECTION ─── */}
             <ManifestoSection />
@@ -1065,14 +939,7 @@ export default function DevPage() {
                 }}>© 2026 NOTOOW</span>
             </footer>
 
-            <AnimatePresence>
-                {lightboxItem && (
-                    <MediaLightbox
-                        item={lightboxItem}
-                        onClose={() => setLightboxItem(null)}
-                    />
-                )}
-            </AnimatePresence>
+
         </div>
     );
 }
