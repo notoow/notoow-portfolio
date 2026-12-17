@@ -595,8 +595,6 @@ function SkillSlide({ skill, index, onPlay }) {
     const ref = useRef(null);
     const isInView = useIsInView(ref, { margin: '-30%' });
     const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-    const imgScale = useTransform(scrollYProgress, [0, 1], [1.15, 1]);
-    const imgY = useTransform(scrollYProgress, [0, 1], [-30, 30]);
     const textY = useTransform(scrollYProgress, [0, 0.5, 1], [60, 0, -40]);
     const [imgHov, setImgHov] = useState(false);
     const isEven = index % 2 === 0;
@@ -609,12 +607,12 @@ function SkillSlide({ skill, index, onPlay }) {
 
     return (
         <div ref={ref} style={{
-            minHeight: isMobile ? 'auto' : '100vh', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
+            minHeight: isMobile ? 'auto' : 'min(78vh, 35vw)', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
             position: 'relative', overflow: 'hidden', borderTop: '1px solid var(--border)',
         }}>
             {/* Image side with 3D object overlay */}
             <motion.div
-                style={{ position: 'relative', overflow: 'hidden', order: isMobile ? 1 : (isEven ? 1 : 2), background: 'var(--bg-deep)', cursor: isPlayable ? 'pointer' : 'default', minHeight: isMobile ? '44vh' : 'auto' }}
+                style={{ position: 'relative', overflow: 'hidden', order: isMobile ? 1 : (isEven ? 1 : 2), background: 'var(--bg-deep)', cursor: isPlayable ? 'pointer' : 'default', aspectRatio: isMobile ? '16/9' : undefined }}
                 onMouseEnter={() => setImgHov(true)}
                 onMouseLeave={() => setImgHov(false)}
                 onClick={activatePreview}
@@ -632,7 +630,7 @@ function SkillSlide({ skill, index, onPlay }) {
                 <motion.div
                     style={{
                         width: '100%', height: '100%',
-                        scale: imgScale, y: imgY, transition: 'filter 0.5s',
+                        display: 'grid', placeItems: 'center', position: 'absolute', inset: 0,
                     }}
                 >
                     <AdaptiveThumbnail
@@ -640,8 +638,8 @@ function SkillSlide({ skill, index, onPlay }) {
                         preferredSrc={skill.thumbnail}
                         alt={skill.title}
                         style={{
-                            width: '100%', height: '100%', objectFit: 'cover',
-                            filter: imgHov ? 'brightness(0.55) saturate(1)' : 'brightness(0.35) saturate(0.7)',
+                            width: '100%', height: '100%', objectFit: 'contain',
+                            filter: imgHov ? 'brightness(1)' : 'brightness(0.83)',
                             transition: 'filter 0.5s',
                         }}
                     />

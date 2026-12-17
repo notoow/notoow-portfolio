@@ -31,7 +31,8 @@ export function normalizeYouTubeThumbnail(src, videoId) {
 export function getYouTubeThumbnailCandidates(videoId, preferredSrc = '') {
     const id = String(videoId || '').trim();
     const initial = normalizeYouTubeThumbnail(preferredSrc, id);
-    const sources = initial ? [initial] : [];
+    // YouTube's stored mqdefault is a preview, not the preferred display size.
+    const sources = initial && (!id || !initial.startsWith('https://i.ytimg.com/vi/')) ? [initial] : [];
 
     for (const quality of THUMBNAIL_QUALITIES) {
         const candidate = getYouTubeThumbnailUrl(id, quality);
@@ -54,7 +55,7 @@ function probeThumbnail(url) {
 
     const promise = new Promise((resolve) => {
         const image = new Image();
-        image.onload = () => resolve(Boolean(image.naturalWidth && image.naturalHeight));
+        image.onload = () => resolve(image.naturalWidth >= 320 && image.naturalHeight >= 180);
         image.onerror = () => resolve(false);
         image.src = url;
     });

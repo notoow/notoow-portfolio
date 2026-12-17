@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Home from './pages/Home';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import PageLoader from './components/PageLoader';
 import './App.css';
 
@@ -55,20 +55,17 @@ function App() {
   })();
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={page}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.4 }}
-        style={{ width: '100%', minHeight: '100vh' }}
-      >
-        <Suspense fallback={<PageLoader label="Loading page" />}>
-          <CurrentPage />
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={page}
+      initial={{ opacity: 0.85 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+      style={{ width: '100%', minHeight: '100vh' }}
+    >
+      <Suspense fallback={<PageLoader label="Loading page" />}>
+        <CurrentPage />
+      </Suspense>
+    </motion.div>
   );
 }
 

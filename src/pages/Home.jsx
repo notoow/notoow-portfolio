@@ -3,6 +3,22 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'fram
 import CursorGlow from '../components/CursorGlow';
 import { useResponsive } from '../hooks/useResponsive';
 
+class SceneBoundary extends React.Component {
+    state = { failed: false };
+
+    static getDerivedStateFromError() {
+        return { failed: true };
+    }
+
+    componentDidCatch() {
+        this.props.onFailure();
+    }
+
+    render() {
+        return this.state.failed ? null : this.props.children;
+    }
+}
+
 const loadHeroScene = () => import('../components/HeroScene');
 const LazyHeroScene = lazy(loadHeroScene);
 
@@ -58,7 +74,12 @@ export default function Home() {
         let timeoutId = 0;
 
         frameId = window.requestAnimationFrame(() => {
-            void loadHeroScene();
+            const gl = document.createElement('canvas').getContext('webgl2');
+            if (!gl) {
+                setSceneReady(true);
+                return;
+            }
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
             timeoutId = window.setTimeout(() => {
                 setSceneProgress(8);
                 startTransition(() => {
@@ -84,7 +105,14 @@ export default function Home() {
             });
         }, 90);
 
-        return () => window.clearInterval(intervalId);
+        const deadline = window.setTimeout(() => {
+            setShouldRenderScene(false);
+            setSceneReady(true);
+        }, 15000);
+        return () => {
+            window.clearInterval(intervalId);
+            window.clearTimeout(deadline);
+        };
     }, [sceneReady, shouldRenderScene]);
 
     return (
@@ -144,9 +172,11 @@ function CinematicHero({
         }}>
             {/* 3D Scene (behind everything) */}
             {shouldRenderScene && (
-                <Suspense fallback={null}>
-                    <LazyHeroScene isMobile={isMobile} onReady={onSceneReady} />
-                </Suspense>
+                <SceneBoundary onFailure={onSceneReady}>
+                    <Suspense fallback={null}>
+                        <LazyHeroScene isMobile={isMobile} onReady={onSceneReady} />
+                    </Suspense>
+                </SceneBoundary>
             )}
 
             <div
